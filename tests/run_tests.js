@@ -48,7 +48,7 @@ function near(a, b, tol, name) { ok(Math.abs(a - b) <= tol, name, { got: a, want
 
 // ---------- model ----------
 {
-  ok(MODEL.schema === "until-home-model/1", "model schema");
+  ok(MODEL.schema === "cover-a-day-model/1", "model schema");
   ok(MODEL.coef.length === 5 && MODEL.intercept.length === 5, "five classes");
   ok(MODEL.coef.every(r => r.length === UH.layout(MODEL).total), "coef width matches layout");
   const g = UH.checkGolden(MODEL);
