@@ -1,12 +1,12 @@
-# Until Home
+# Cover a Day
 
-![Until Home: someone pays for every day until home. Beside it, a card with one square for each of the first 100 days.](media/cover.png)
+![Cover a Day: someone pays for every day of the wait. Beside it, a card with one square for each of the first 100 days.](media/cover.png)
 
 Cover the days of care a rescued animal needs until it is adopted.
 
-**Live demo: https://kangsunchoi.github.io/until-home/**
+**Live demo: https://kangsunchoi.github.io/cover-a-day/**
 
-Until Home is a prototype for the *PetFinder.my – AI Fur Good* hackathon. A small model estimates how many more days each animal is likely to wait. Supporters pay for days of care, and days that turn out not to be needed move on to the next animal.
+Cover a Day is a prototype for the *PetFinder.my – AI Fur Good* hackathon. A small model estimates how many more days each animal is likely to wait. Supporters pay for days of care, and days that turn out not to be needed move on to the next animal.
 
 **Everything in this copy is sample data.** The animals, rescuers, sponsor and payments are invented. No card is asked for and nothing is charged.
 
@@ -31,7 +31,7 @@ Open `index.html` in a browser. There is nothing to install and no server behind
 | `assets/store.js` | the ledger: who paid for which day, where unused days go |
 | `assets/sample-data.js` | the invented animals, rescuers, sponsor and pack |
 | `assets/app.js`, `assets/app.css`, `assets/art.js` | the pages, the styles and the drawn animal faces |
-| `notebook_until_home.ipynb` | trains and validates the model on the competition data and writes `model.js` |
+| `notebook_cover_a_day.ipynb` | trains and validates the model on the competition data and writes `model.js` |
 | `tests/run_tests.js` | 257 checks of the maths and the ledger: `node tests/run_tests.js` (Node 18 or newer, no packages) |
 | `.nojekyll` | tells GitHub Pages to serve the files as they are |
 
@@ -39,7 +39,7 @@ Open `index.html` in a browser. There is nothing to install and no server behind
 
 A multinomial logistic regression over binned listing fields (species, age, health, number of photos, length of the description and so on). It gives the chance of each adoption-speed class; the site turns those chances into an expected number of care-days inside the first 100. The whole model is a 12 KB file and runs in the visitor's browser, so a prediction costs nothing to serve.
 
-`assets/model.js` was written by `notebook_until_home.ipynb`, run on Kaggle with the competition's adoption data. It holds weights and validation numbers, and no listing data. To fit it again:
+`assets/model.js` was written by `notebook_cover_a_day.ipynb`, run on Kaggle with the competition's adoption data. It holds weights and validation numbers, and no listing data. To fit it again:
 
 1. Run the notebook on Kaggle with the competition data attached.
 2. Download `model.js` from the notebook's output and put it in place of `assets/model.js`.
