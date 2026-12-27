@@ -1,5 +1,5 @@
 /*
- * Until Home: the pages.
+ * Cover a Day: the pages.
  *
  * Reads the model (model.js), the sample world (sample-data.js) and the
  * ledger (store.js) and draws everything. Runs from a folder with no server:
@@ -47,7 +47,7 @@
 
   // ---------- keeping the sample world between visits ----------
 
-  const WORLD_KEY = "until-home.world", UI_KEY = "until-home.ui", mem = {};
+  const WORLD_KEY = "cover-a-day.world", UI_KEY = "cover-a-day.ui", mem = {};
   function load(key) {
     try {
       const s = window.localStorage.getItem(key);
@@ -220,7 +220,7 @@
   function band() {
     const t = store.totals();
     // one main heading per page: beside an open animal's page this line is a plain paragraph
-    const line = "Someone pays for every day until home.";
+    const line = "Someone pays for every day of the wait.";
     return html`<section class="band">
       ${route.name === "pet" ? html`<p class="band-title">${line}</p>` : html`<h1 class="band-title">${line}</h1>`}
       <div>
@@ -536,12 +536,12 @@
       <p class="sample-flag">Sample checkout. No card is asked for and no money moves.</p>
       <dl class="bill">
         <div><dt>Care, ${daysText(q.days)} at ${rm(v.costSen)}<small>All of it goes to ${r.name}, one day at a time</small></dt><dd>${rm(q.priceSen)}</dd></div>
-        <div><dt>Tip for Until Home<small>Optional. Pays for running the service.</small></dt><dd>${rm(q.tipSen)}</dd></div>
+        <div><dt>Tip for Cover a Day<small>Optional. Pays for running the service.</small></dt><dd>${rm(q.tipSen)}</dd></div>
         <div><dt>Card fee<small>${fm.label}, kept by the payment company</small></dt><dd>${rm(q.feeSen)}</dd></div>
         <div class="total"><dt>You pay</dt><dd>${rm(q.chargeSen)}</dd></div>
       </dl>
       ${q.overDays > 0 ? html`<p class="fine">${daysText(q.hereDays)} go on ${pet.name}'s card. The other ${q.overDays} go to ${q.nextPet ? q.nextPet.name : "the next animal that needs them"}, because ${pet.name} is not expected to need more.</p>` : ""}
-      <fieldset class="field"><legend>Tip for Until Home</legend>
+      <fieldset class="field"><legend>Tip for Cover a Day</legend>
         <div class="opts">${tips.map((t) => html`<label class="opt"><input type="radio" name="tip" value="${t}" data-on="tip"${t === tipPct ? raw(" checked") : ""}><span>${t === 0 ? "No tip" : t + "%"}</span></label>`)}</div>
       </fieldset>
       <fieldset class="field"><legend>Pay with</legend>
@@ -630,7 +630,7 @@
       return html`<div class="panel">
         <h3>Guardian</h3>
         <p class="price">${rm(total)} a month</p>
-        <p>${rm(me.guardianSen)} is care: each month it covers days for whichever animal has the biggest gap, so it always lands where the estimate says it is needed most. ${rm(me.guardianFeeSen)} is the membership that pays for running Until Home. You get a monthly account of where every day went, and you can stop at any time.</p>
+        <p>${rm(me.guardianSen)} is care: each month it covers days for whichever animal has the biggest gap, so it always lands where the estimate says it is needed most. ${rm(me.guardianFeeSen)} is the membership that pays for running Cover a Day. You get a monthly account of where every day went, and you can stop at any time.</p>
         <button class="btn" data-act="guardian-on">Start Guardian (sample)</button>
       </div>`;
     }
@@ -689,7 +689,7 @@
     }
     const ev = myEvents();
     return html`<header class="page-head"><h1>Your days</h1>
-        <p class="lede">You have paid ${rm(me.paidSen)} for care, ${rm(me.feeSen)} in card fees and ${rm(me.tipSen)} to Until Home, all in sample checkouts.${me.bowls ? " You have also directed " + me.bowls + " sponsored " + plural(me.bowls, "bowl", "bowls") + "." : ""}</p></header>
+        <p class="lede">You have paid ${rm(me.paidSen)} for care, ${rm(me.feeSen)} in card fees and ${rm(me.tipSen)} to Cover a Day, all in sample checkouts.${me.bowls ? " You have also directed " + me.bowls + " sponsored " + plural(me.bowls, "bowl", "bowls") + "." : ""}</p></header>
       <div class="sum3">
         <div><b>${ahead}</b><span>${plural(ahead, "day", "days")} waiting to be used</span></div>
         <div><b>${used}</b><span>${plural(used, "day", "days")} used so far</span></div>
@@ -816,7 +816,7 @@
         else { ctx.setLineDash([10, 8]); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.setLineDash([]); }
       }
       condensed(true);
-      ctx.fillStyle = INK; ctx.font = "700 56px " + display; ctx.fillText("Until Home", 100, Hh - 150);
+      ctx.fillStyle = INK; ctx.font = "700 56px " + display; ctx.fillText("Cover a Day", 100, Hh - 150);
       ctx.textAlign = "right"; ctx.font = "600 36px " + display; ctx.fillStyle = "#6D729B";
       ctx.fillText("sample card, not a real animal", W - 100, Hh - 152);
       ctx.textAlign = "left"; condensed(false);
@@ -830,10 +830,10 @@
       cv.toBlob((blob) => {
         if (!blob) { toast("This browser could not save the card."); return; }
         const url = URL.createObjectURL(blob), a = document.createElement("a");
-        a.href = url; a.download = "until-home-buddy-card.png";
+        a.href = url; a.download = "cover-a-day-buddy-card.png";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        toast("Card saved as until-home-buddy-card.png.");
+        toast("Card saved as cover-a-day-buddy-card.png.");
       }, "image/png");
     } catch (e) {
       toast("This browser could not save the card.");
@@ -1101,9 +1101,9 @@
       <div><dt>Care that reaches rescuers</dt><dd>${rm(Math.round(c.care))}</dd></div>
       <div><dt>That is roughly</dt><dd>${Math.round(c.care / AVG_DAY_SEN).toLocaleString("en-GB")} care-days</dd></div>
       <div><dt>Card fees, paid on top by supporters</dt><dd>${rm(Math.round(c.fees))}</dd></div>
-      <div><dt>Until Home's income: tips</dt><dd>${rm(Math.round(c.tips))}</dd></div>
-      <div><dt>Until Home's income: Guardian memberships</dt><dd>${rm(Math.round(c.memberships))}</dd></div>
-      <div><dt>Until Home's income: sponsor service fee (${pct(SAMPLE.sponsorFeeShare)})</dt><dd>${rm(c.sponsorFee)}</dd></div>
+      <div><dt>Cover a Day's income: tips</dt><dd>${rm(Math.round(c.tips))}</dd></div>
+      <div><dt>Cover a Day's income: Guardian memberships</dt><dd>${rm(Math.round(c.memberships))}</dd></div>
+      <div><dt>Cover a Day's income: sponsor service fee (${pct(SAMPLE.sponsorFeeShare)})</dt><dd>${rm(c.sponsorFee)}</dd></div>
       <div><dt>Hosting and model cost</dt><dd>${rm(0)} to ${rm(PAID_TIER_SEN)}</dd></div>
       <div><dt>Left to run the service</dt><dd>${rm(Math.round(c.income - PAID_TIER_SEN))} to ${rm(Math.round(c.income))}</dd></div>
     </dl>`;
@@ -1224,7 +1224,7 @@
       <section class="sect" style="max-width:none"><h2>Where the money goes</h2>
         <div class="prose">
           <p>A supporter pays for care, an optional tip and the card fee, each shown as its own line. The care amount is held and released to the rescuer one day at a time, for days already cared for, and paid out weekly. A sponsor pays for a fixed number of bowls a day; visitors only decide where they go, so more clicks can never raise the sponsor's bill and fake clicks gain nothing.</p>
-          <p>Until Home takes nothing from care. It runs on tips, Guardian memberships and a service fee from sponsors.</p>
+          <p>Cover a Day takes nothing from care. It runs on tips, Guardian memberships and a service fee from sponsors.</p>
         </div>
         <h3 style="margin-top:22px">For every 1,000 people who use it in a month</h3>
         <div class="calc">
@@ -1253,7 +1253,7 @@
         </ul></div>
       </section>
 
-      <p class="foot">${meta.credit ? meta.credit + " " : ""}Until Home is a hackathon prototype. ${sample ? "It contains no PetFinder.my data." : "It contains model weights only, no listings and no photos."} The site was built with the help of AI tools.</p>`;
+      <p class="foot">${meta.credit ? meta.credit + " " : ""}Cover a Day is a hackathon prototype. ${sample ? "It contains no PetFinder.my data." : "It contains model weights only, no listings and no photos."} The site was built with the help of AI tools.</p>`;
   }
 
   // ---------- drawing a page ----------
@@ -1289,7 +1289,7 @@
     if (route.name === "mine") drawBuddy();
     const names = { animals: "Animals", pet: "", mine: "My days", rescuer: "For rescuers", add: "List an animal", numbers: "The numbers" };
     const petName = route.name === "pet" && store.view(route.id) ? store.view(route.id).pet.name : "";
-    document.title = (petName || names[route.name] || "Animals") + " | Until Home (sample)";
+    document.title = (petName || names[route.name] || "Animals") + " | Cover a Day (sample)";
   }
 
   let toastTimer = null;

@@ -1,5 +1,5 @@
 /*
- * Until Home: the ledger.
+ * Cover a Day: the ledger.
  *
  * Holds the demo world (animals, rescuers, who covered which days) and the
  * rules that move money: covering days, releasing one day per day in care,

@@ -1,5 +1,5 @@
 /*
- * Until Home: checks that run in the browser (selftest.html).
+ * Cover a Day: checks that run in the browser (selftest.html).
  * The same file runs under Node: `node assets/selftest.js` prints the lines.
  */
 (function (root) {
@@ -30,7 +30,7 @@
 
     check("The model file has the expected shape", function () {
       var width = UH.layout(MODEL).total;
-      var ok = MODEL.schema === "until-home-model/1" && MODEL.coef.length === 5 && MODEL.intercept.length === 5 &&
+      var ok = MODEL.schema === "cover-a-day-model/1" && MODEL.coef.length === 5 && MODEL.intercept.length === 5 &&
         MODEL.coef.every(function (row) { return row.length === width; }) &&
         MODEL.coef.every(function (row) { return row.every(function (x) { return typeof x === "number" && isFinite(x); }); });
       return { ok: ok, detail: MODEL.features.length + " inputs, " + width + " columns, 5 outcomes. " +

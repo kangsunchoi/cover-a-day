@@ -1,5 +1,5 @@
 /*
- * Until Home: drawings.
+ * Cover a Day: drawings.
  *
  * The sample animals have no photos, so each one gets a small drawn face
  * built from a few choices (species, coat colour, ears, markings). Nothing

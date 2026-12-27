@@ -1,11 +1,11 @@
 /*
- * Until Home: inference and care-day maths.
+ * Cover a Day: inference and care-day maths.
  *
  * Everything here is a pure function of (model, input). The model is the JSON
- * object exported by notebook_until_home.ipynb (assets/model.js). No network,
+ * object exported by notebook_cover_a_day.ipynb (assets/model.js). No network,
  * no dependencies. The same file runs in the browser and under Node (tests).
  *
- * Model contract ("until-home-model/1"):
+ * Model contract ("cover-a-day-model/1"):
  *   features : [{ name, kind: "cat", levels: [{ v, label }], other: bool }
  *              |{ name, kind: "num", edges: [e1 < e2 < ...] }]
  *   coef     : [n_classes][n_columns]   intercept : [n_classes]

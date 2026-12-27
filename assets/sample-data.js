@@ -1,5 +1,5 @@
 /*
- * Until Home: sample world.
+ * Cover a Day: sample world.
  *
  * EVERYTHING IN THIS FILE IS INVENTED. The animals, rescuers, sponsor, pack
  * members and amounts are made up so the site has something to show. None of
